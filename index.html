@@ -1,408 +1,910 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElectroPro - Master en Electrónica</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    
-    <!-- SOCIAL BAR SCRIPT -->
-    <script src="https://pl29004761.profitablecpmratenetwork.com/30/eb/10/30eb107ad8464e31b5f5305fbb3a1e7e.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte Técnico La Independencia | Reparación de Computadoras y Celulares</title>
+  <meta name="description" content="Taller especializado en reparación de computadoras, laptops y celulares a nivel componente en Colonia Independencia, Ciudad Nicolás Romero.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2438;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --radius: 14px;
+    }
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        :root {
-            --bg-dark: #0f172a;
-            --accent-blue: #3b82f6;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-        }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+    }
 
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--bg-dark);
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
+    body {
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        .glass {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-        .level-node {
-            width: 70px;
-            height: 70px;
-            position: relative;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            margin: 20px auto;
-            z-index: 2;
-        }
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 14, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .level-node.current {
-            background: var(--accent-blue);
-            box-shadow: 0 0 20px var(--accent-blue);
-            transform: scale(1.1);
-        }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .level-node.completed {
-            background: var(--accent-green);
-            color: white;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
 
-        .level-node.locked {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), #38bdf8);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #090e17;
+      flex-shrink: 0;
+    }
 
-        .path-line {
-            position: absolute;
-            width: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1;
-        }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
 
-        .option-card {
-            transition: all 0.2s ease;
-            border: 2px solid transparent;
-        }
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
 
-        .option-card:hover:not(.disabled) {
-            transform: translateY(-2px);
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(59, 130, 246, 0.5);
-        }
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
 
-        .option-card.selected {
-            border-color: var(--accent-blue);
-            background: rgba(59, 130, 246, 0.1);
-        }
+    .btn-whatsapp-sm {
+      background: var(--accent);
+      color: #052e16 !important;
+      font-weight: 700 !important;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s, background 0.2s;
+    }
 
-        .option-card.correct {
-            border-color: var(--accent-green) !important;
-            background: rgba(16, 185, 129, 0.1) !important;
-            color: #10b981;
-        }
+    .btn-whatsapp-sm:hover {
+      background: var(--accent-dark);
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
 
-        .option-card.wrong {
-            border-color: var(--accent-red) !important;
-            background: rgba(239, 68, 68, 0.1) !important;
-            color: #ef4444;
-        }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
 
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(8px);
-            padding: 20px;
-        }
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
 
-        .pp-button {
-            text-align:center;border:none;border-radius:1.5rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#000000;color:#ffffff;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer; transition: transform 0.2s;
-        }
-        .pp-button:hover { transform: scale(1.05); }
-    </style>
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #38bdf8;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      padding: 0.95rem 1.6rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      transition: all 0.2s;
+      box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 0.95rem 1.5rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(9, 14, 23, 0.95), transparent);
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Section General */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Services Tabs & Cards */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #090e17;
+      border-color: var(--primary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 165, 233, 0.5);
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    .tag-pc {
+      background: rgba(14, 165, 233, 0.15);
+      color: #38bdf8;
+    }
+
+    .tag-phone {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-link {
+      color: #38bdf8;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .service-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Why Us / Process */
+    .features-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .features-banner img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.15);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Quote Form + Location */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #090e17;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .info-row svg {
+      color: #38bdf8;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .map-wrapper {
+      margin-top: 1.5rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #052e16;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 99;
+      transition: transform 0.2s;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.08);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero, .features-banner, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual img {
+        height: 290px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-    <!-- HEADER -->
-    <header class="fixed top-0 left-0 right-0 glass z-50 px-4 py-3 flex justify-between items-center">
-        <div class="flex items-center gap-2">
-            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl">E</div>
-            <span class="font-bold tracking-tight hidden sm:block uppercase">Electro<span class="text-blue-500">Pro</span></span>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+          </svg>
         </div>
-        
-        <div class="flex items-center gap-4">
-            <div class="flex items-center gap-1.5 bg-red-500/20 px-3 py-1 rounded-full border border-red-500/30">
-                <i class="fas fa-heart text-red-500"></i>
-                <span id="life-count" class="font-bold">3</span>
+        <span>Soporte Técnico La Independencia</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#servicios">Servicios</a>
+        <a href="#garantia">¿Por qué elegirnos?</a>
+        <a href="#cotizar">Cotizar Reparación</a>
+        <a href="https://wa.me/5215666306002?text=Hola%20Soporte%20T%C3%A9cnico%20La%20Independencia,%20me%20gustar%C3%ADa%20cotizar%20una%20reparaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-sm">
+          WhatsApp: 56 6630 6002
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Colonia Independencia, Nicolás Romero
+        </div>
+        <h1>Reparación Especializada de <span>Computadoras y Celulares</span></h1>
+        <p>
+          Diagnóstico electrónico real a nivel componente. Recuperamos laptops, PC de escritorio y smartphones con herramienta de precisión, refacciones confiables y atención honesta cerca de ti.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5215666306002?text=Hola,%20tengo%20un%20equipo%20que%20necesita%20revisi%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Enviar WhatsApp Ahora
+          </a>
+          <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1721332154191-ba5f1534266e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Técnico reparando placa electrónica de laptop" onerror="this.src='https://placehold.co/800x500/111827/38bdf8?text=Soporte+Tecnico'">
+        <div class="hero-caption">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Microsoldadura, mantenimiento preventivo y soporte de software
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios">
+      <div class="section-header">
+        <h2>Nuestros Servicios Técnicos</h2>
+        <p>Soluciones integrales para tus equipos de trabajo, estudio y uso diario en Ciudad Nicolás Romero.</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">Todos los Servicios</button>
+        <button class="tab-btn" data-filter="pc">Computadoras y Laptops</button>
+        <button class="tab-btn" data-filter="phone">Celulares y Tablets</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <!-- PC 1 -->
+        <article class="service-card" data-category="pc">
+          <div>
+            <span class="service-tag tag-pc">Laptops y PC</span>
+            <h3>Reparación de Placa Base y Encendido</h3>
+            <p>Diagnóstico de cortos, equipos mojados, fallas de imagen, reprogramación de BIOS/EEPROM y sustitución de componentes SMD dañados.</p>
+          </div>
+          <a href="https://wa.me/5215666306002?text=Hola,%20necesito%20cotizar%20reparaci%C3%B3n%20de%20placa%20para%20mi%20computadora." target="_blank" rel="noopener noreferrer" class="service-link">
+            Cotizar este servicio →
+          </a>
+        </article>
+
+        <!-- Phone 1 -->
+        <article class="service-card" data-category="phone">
+          <div>
+            <span class="service-tag tag-phone">Celulares</span>
+            <h3>Cambio de Centro de Carga y Microsoldadura</h3>
+            <p>Reparación profesional de puertos Tipo-C, Lightning y Micro-USB que no cargan o hacen falso contacto, cuidando la tarjeta lógica.</p>
+          </div>
+          <a href="https://wa.me/5215666306002?text=Hola,%20necesito%20reparar%20el%20centro%20de%20carga%20de%20mi%20celular." target="_blank" rel="noopener noreferrer" class="service-link">
+            Cotizar este servicio →
+          </a>
+        </article>
+
+        <!-- PC 2 -->
+        <article class="service-card" data-category="pc">
+          <div>
+            <span class="service-tag tag-pc">Laptops y PC</span>
+            <h3>Mantenimiento Preventivo y Pasta Térmica</h3>
+            <p>Limpieza interna profunda de polvo, lubricación de ventiladores y cambio de pasta térmica de alto rendimiento para evitar sobrecalentamiento.</p>
+          </div>
+          <a href="https://wa.me/521566306002?text=Hola,%20me%20interesa%20un%20mantenimiento%20preventivo%20para%20mi%20laptop/PC." target="_blank" rel="noopener noreferrer" class="service-link">
+            Cotizar este servicio →
+          </a>
+        </article>
+
+        <!-- Phone 2 -->
+        <article class="service-card" data-category="phone">
+          <div>
+            <span class="service-tag tag-phone">Celulares</span>
+            <h3>Cambio de Pantalla y Batería</h3>
+            <p>Sustitución de displays estrellados, fallas de táctil y baterías infladas o descargadas rápidamente para Android y iPhone.</p>
+          </div>
+          <a href="https://wa.me/5215666306002?text=Hola,%20me%20gustar%C3%ADa%20cotizar%20cambio%20de%20pantalla%20o%20bater%C3%ADa%20de%20celular." target="_blank" rel="noopener noreferrer" class="service-link">
+            Cotizar este servicio →
+          </a>
+        </article>
+
+        <!-- PC 3 -->
+        <article class="service-card" data-category="pc">
+          <div>
+            <span class="service-tag tag-pc">Laptops y PC</span>
+            <h3>Actualización a SSD y Formateo Limpio</h3>
+            <p>Acelera hasta 5 veces tu computadora lenta instalando unidad de estado sólido (SSD), ampliación de RAM, Windows y paquetería básica.</p>
+          </div>
+          <a href="https://wa.me/5215666306002?text=Hola,%20quiero%20hacer%20m%C3%A1s%20r%C3%A1pida%20mi%20computadora%20con%20SSD%20o%20formateo." target="_blank" rel="noopener noreferrer" class="service-link">
+            Cotizar este servicio →
+          </a>
+        </article>
+
+        <!-- Phone 3 -->
+        <article class="service-card" data-category="phone">
+          <div>
+            <span class="service-tag tag-phone">Celulares</span>
+            <h3>Software, Respaldo y Limpieza de Humedad</h3>
+            <p>Recuperación de equipos con falla de sistema, eliminación de virus/publicidad invasiva, respaldo de información y baño químico por humedad.</p>
+          </div>
+          <a href="https://wa.me/5215666306002?text=Hola,%20tengo%20un%20problema%20de%20software%20o%20humedad%20en%20mi%20celular." target="_blank" rel="noopener noreferrer" class="service-link">
+            Cotizar este servicio →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="garantia">
+      <div class="features-banner">
+        <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Taller de reparación electrónica" onerror="this.src='https://placehold.co/600x400/111827/38bdf8?text=Calidad+y+Garantia'">
+        <div>
+          <h2 style="font-size: 1.9rem; margin-bottom: 0.5rem;">¿Por qué elegirnos?</h2>
+          <p style="color: var(--text-muted);">Tu equipo está en manos responsables, con transparencia en cada paso del diagnóstico.</p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.2rem;">Garantía en Reparaciones</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Respaldamos nuestro trabajo y refacciones para tu total tranquilidad.</p>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 bg-yellow-500/20 px-3 py-1 rounded-full border border-yellow-500/30">
-                <i class="fas fa-star text-yellow-500"></i>
-                <span id="star-count" class="font-bold">0</span>
+
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.2rem;">Diagnóstico Claro y Rápido</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Te explicamos la falla real y el presupuesto exacto antes de realizar cualquier trabajo.</p>
+              </div>
             </div>
-        </div>
-    </header>
 
-    <!-- MAP VIEW -->
-    <main id="view-map" class="pt-24 pb-32 px-4 max-w-lg mx-auto">
-        <div class="text-center mb-10">
-            <h1 class="text-3xl font-black mb-2 uppercase tracking-widest">Carrera Técnica</h1>
-            <p class="text-slate-400 text-sm">Alcanza el nivel 100 para obtener tu certificado.</p>
-        </div>
-        <div id="levels-container" class="relative"></div>
-    </main>
-
-    <!-- QUIZ VIEW -->
-    <main id="view-quiz" class="hidden pt-24 pb-12 px-4 max-w-2xl mx-auto">
-        <div class="w-full h-2 bg-slate-800 rounded-full mb-8 overflow-hidden">
-            <div id="quiz-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
-        </div>
-        <div class="flex justify-between items-center mb-6">
-            <span id="category-tag" class="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-400/10 px-3 py-1 rounded-lg">CARGANDO</span>
-            <span id="level-indicator" class="font-mono text-slate-500">LVL 01</span>
-        </div>
-        <h2 id="question-text" class="text-xl md:text-2xl font-bold mb-8 leading-relaxed"></h2>
-        <div id="options-grid" class="space-y-4 mb-8"></div>
-        <div id="explanation" class="hidden glass p-6 rounded-2xl mb-8 border-l-4 border-blue-500">
-            <h4 class="text-blue-400 font-bold mb-1 text-sm uppercase"><i class="fas fa-microchip mr-2"></i>Fundamento</h4>
-            <p id="explanation-text" class="text-slate-300 text-sm italic"></p>
-        </div>
-        <button id="btn-next" onclick="handleMainAction()" class="w-full py-5 bg-slate-800 text-slate-500 rounded-2xl font-black text-lg uppercase disabled:opacity-50">
-            Comprobar Respuesta
-        </button>
-        <button onclick="exitQuiz()" class="w-full mt-4 text-slate-500 text-sm hover:text-white transition-colors">
-            <i class="fas fa-arrow-left mr-2"></i> Volver al mapa
-        </button>
-    </main>
-
-    <!-- MODALS (Lives & Certificate) -->
-    <div id="life-modal" class="modal-overlay">
-        <div class="glass p-8 rounded-3xl max-w-sm w-full text-center border-t-4 border-red-500">
-            <div class="w-20 h-20 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6"><i class="fas fa-bolt-lightning"></i></div>
-            <h2 class="text-2xl font-bold mb-2 uppercase">Batería Agotada</h2>
-            <p class="text-slate-400 mb-8 text-sm">Has fallado más de 5 veces. Recarga energía para continuar con tu certificación.</p>
-            <div class="mb-6">
-                <form action="https://www.paypal.com/ncp/payment/SU7KHJFE9XH4C" method="post" target="_blank" class="grid justify-center gap-3">
-                    <input class="pp-button" type="submit" value="Comprar Vidas" />
-                    <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="cards" class="h-6 mx-auto" />
-                </form>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.2rem;">Herramienta de Precisión</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Trabajamos a nivel componente para salvar tu equipo sin reemplazos innecesarios.</p>
+              </div>
             </div>
-            <button onclick="reviveWithAd()" class="w-full py-3 bg-blue-600/20 text-blue-400 rounded-xl font-bold text-xs uppercase border border-blue-600/30">
-                1 Vida Gratis (Ver Anuncio)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Form & Location -->
+    <section id="cotizar">
+      <div class="section-header">
+        <h2>Cotiza tu Reparación</h2>
+        <p>Cuéntanos qué falla presenta tu equipo y te responderemos directamente por WhatsApp.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Form -->
+        <div class="card-box">
+          <h3 style="margin-bottom: 1.25rem;">Solicitud de Presupuesto</h3>
+          <form id="quoteForm">
+            <div class="form-group">
+              <label for="nombre">Tu Nombre</label>
+              <input type="text" id="nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+            </div>
+            <div class="form-group">
+              <label for="equipo">Tipo de Equipo y Marca</label>
+              <input type="text" id="equipo" class="form-control" placeholder="Ej. Laptop HP Pavilion / iPhone 12" required>
+            </div>
+            <div class="form-group">
+              <label for="falla">Describe la Falla</label>
+              <textarea id="falla" rows="4" class="form-control" placeholder="Ej. No enciende, se calienta mucho o la pantalla está rota..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">
+              Enviar Cotización por WhatsApp
             </button>
-            <button onclick="closeLifeModal()" class="block w-full mt-4 text-slate-600 text-xs uppercase font-bold">Cerrar</button>
+          </form>
         </div>
-    </div>
 
-    <div id="cert-modal" class="modal-overlay">
-        <div class="glass p-8 rounded-3xl max-w-md w-full text-center border-t-4 border-yellow-500">
-            <div class="w-20 h-20 bg-yellow-500/20 text-yellow-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6"><i class="fas fa-award"></i></div>
-            <h2 class="text-2xl font-bold mb-2 uppercase">¡Felicidades Maestro!</h2>
-            <p class="text-slate-400 mb-8 text-sm">Has superado los 100 niveles. Obtén tu certificado oficial para validar tus conocimientos.</p>
-            <form action="https://www.paypal.com/ncp/payment/FQN2PZ35G3R9L" method="post" target="_blank" class="grid justify-center gap-3">
-                <input class="pp-button" style="background-color:#f59e0b" type="submit" value="Pagar Certificado" />
-                <section style="font-size: 0.75rem;"> Con tecnología de <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style="height:0.875rem;"/></section>
-            </form>
+        <!-- Location & Info -->
+        <div class="card-box">
+          <h3 style="margin-bottom: 1.25rem;">Ubicación y Contacto</h3>
+          
+          <div class="info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <strong>Dirección</strong>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">Colonia Independencia, Ciudad Nicolás Romero, Estado de México.</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <div>
+              <strong>Teléfono / WhatsApp</strong>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">56 6630 6002</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div>
+              <strong>Horario de Atención</strong>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">Lunes a Sábado: 10:00 AM – 7:00 PM</p>
+            </div>
+          </div>
+
+          <div class="map-wrapper">
+            <iframe 
+              src="https://www.google.com/maps?q=Colonia+Independencia,+Ciudad+Nicol%C3%A1s+Romero,+Estado+de+M%C3%A9xico&output=embed" 
+              width="100%" 
+              height="210" 
+              style="border:0; display:block;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        const database = [
-            { id: 1, nivel: "básico", tema: "Ley de Ohm", pregunta: "¿Cuál es la caída de tensión en un resistor de 4.7 kΩ con 2.5 mA?", opciones: ["1.175 V", "11.75 V", "117.5 V", "1.175 mV"], respuesta: 1, explicacion: "V = I * R: 0.0025 A * 4700 Ω = 11.75 V." },
-            { id: 2, nivel: "básico", tema: "Circuitos serie/paralelo", pregunta: "¿Resistencia equivalente de tres resistores de 100 Ω en paralelo?", opciones: ["300 Ω", "100 Ω", "33.33 Ω", "0.03 Ω"], respuesta: 2, explicacion: "Req = R / n. 100 / 3 = 33.33 Ω." },
-            { id: 3, nivel: "básico", tema: "Capacitores", pregunta: "¿Capacitancia equivalente de dos de 10 µF en serie?", opciones: ["20 µF", "10 µF", "5 µF", "1 µF"], respuesta: 2, explicacion: "En serie: (C1*C2)/(C1+C2) = 5 µF." },
-            { id: 4, nivel: "básico", tema: "Inductores", pregunta: "¿Qué pasa con XL si la frecuencia se duplica?", opciones: ["Baja a la mitad", "Igual", "Se cuadruplica", "Se duplica"], respuesta: 3, explicacion: "XL = 2πfL. Proporcional a la frecuencia." },
-            { id: 5, nivel: "básico", tema: "Diodos", pregunta: "¿Tensión umbral para diodo de silicio estándar?", opciones: ["0.3 V", "0.7 V", "1.2 V", "5.0 V"], respuesta: 1, explicacion: "El silicio requiere aprox 0.7 V." },
-            { id: 6, nivel: "básico", tema: "Transistores BJT", pregunta: "En región activa NPN, ¿unión BE y BC?", opciones: ["BE inv, BC dir", "BE dir, BC dir", "BE inv, BC inv", "BE dir, BC inv"], respuesta: 3, explicacion: "BE directa, BC inversa para amplificar." },
-            { id: 7, nivel: "básico", tema: "Electrónica digital", pregunta: "¿Resultado binario de 1010 + 0101?", opciones: ["1111", "1000", "10101", "1110"], respuesta: 0, explicacion: "10 + 5 = 15 (1111)." },
-            { id: 8, nivel: "básico", tema: "Seguridad eléctrica", pregunta: "¿Protección contra fugas a tierra?", opciones: ["Fusible", "Termomagnético", "Diferencial", "Varistor"], respuesta: 2, explicacion: "El diferencial detecta desequilibrios." },
-            { id: 9, nivel: "básico", tema: "Instrumentación", pregunta: "¿Cómo conectar amperímetro?", opciones: ["Paralelo fuente", "En serie", "Paralelo carga", "A chasis"], respuesta: 1, explicacion: "Debe ser atravesado por la corriente." },
-            { id: 10, nivel: "básico", tema: "MOSFET", pregunta: "¿Terminal que controla conducción?", opciones: ["Base", "Emisor", "Gate", "Ánodo"], respuesta: 2, explicacion: "El Gate controla el campo eléctrico." },
-            { id: 11, nivel: "intermedio", tema: "Amplificadores operacionales", pregunta: "En un amplificador inversor con Rin = 10 kΩ y Rf = 100 kΩ, ¿cuál es la ganancia de tensión (Av)?", opciones: ["10", "-10", "11", "-0.1"], respuesta: 1, explicacion: "Av = -Rf / Rin = -100k / 10k = -10." },
-            { id: 12, nivel: "intermedio", tema: "Transistores BJT", pregunta: "Si un transistor tiene una β de 150 e Ib de 20 µA, ¿cuál es la corriente Ic?", opciones: ["3 mA", "30 mA", "0.3 mA", "1.5 mA"], respuesta: 0, explicacion: "Ic = β * Ib = 150 * 20e-6 = 3 mA." },
-            { id: 13, nivel: "intermedio", tema: "Diodos", pregunta: "¿Qué parámetro define la tensión máxima inversa soportable?", opciones: ["Vf", "Ir", "PRV / PIV", "Vgamma"], respuesta: 2, explicacion: "PIV es Peak Inverse Voltage." },
-            { id: 14, nivel: "intermedio", tema: "Circuitos serie/paralelo", pregunta: "Divisor con Vin=12V, R1=2k y R2=1k. ¿Voltaje en R2?", opciones: ["8 V", "4 V", "6 V", "2 V"], respuesta: 1, explicacion: "Vout = 12 * (1k/3k) = 4 V." },
-            { id: 15, nivel: "intermedio", tema: "Electrónica digital", pregunta: "¿Función que da '0' solo cuando todas son '1'?", opciones: ["AND", "OR", "NAND", "NOR"], respuesta: 2, explicacion: "NAND es el inverso de AND." },
-            { id: 16, nivel: "intermedio", tema: "Capacitores", pregunta: "¿Constante de tiempo RC con R=47k y C=100µF?", opciones: ["4.7 s", "0.47 s", "47 s", "470 ms"], respuesta: 0, explicacion: "τ = R * C = 4.7s." },
-            { id: 17, nivel: "intermedio", tema: "Inductores", pregunta: "Transformador Np=500, Ns=50, Vp=230V. ¿Vs?", opciones: ["2300 V", "23 V", "46 V", "115 V"], respuesta: 1, explicacion: "Vs = 230 * (50/500) = 23 V." },
-            { id: 18, nivel: "intermedio", tema: "MOSFET", pregunta: "¿Qué ocurre si Vgs < Vth?", opciones: ["Saturación", "Corte", "Región Óhmica", "Avalancha"], respuesta: 1, explicacion: "No hay canal, el dispositivo no conduce." },
-            { id: 19, nivel: "intermedio", tema: "Instrumentación", pregunta: "¿Función del control 'Trigger'?", opciones: ["Amplitud", "Tiempo", "Estabilizar visualización", "Impedancia"], respuesta: 2, explicacion: "Sincroniza el barrido con la señal." },
-            { id: 20, nivel: "intermedio", tema: "Seguridad eléctrica", pregunta: "¿Resistencia máxima de tierra recomendada?", opciones: ["1000 Ω", "100 Ω", "25 Ω", "1 Ω"], respuesta: 2, explicacion: "Normativa NEC sugiere 25 Ω." },
-            { id: 21, nivel: "avanzado", tema: "Amplificadores operacionales", pregunta: "Op-Amp con SR=0.5 V/µs. ¿Frecuencia máx senoidal 10Vp sin distorsión?", opciones: ["7.96 kHz", "15.9 kHz", "50 kHz", "5 kHz"], respuesta: 0, explicacion: "fmax = SR / (2πVp) ≈ 7.96 kHz." },
-            { id: 22, nivel: "avanzado", tema: "Transistores BJT", pregunta: "¿Efecto del capacitor bypass en emisor?", opciones: ["Baja Z entrada", "Sube Av en AC", "Baja estabilidad", "Quita divisor"], respuesta: 1, explicacion: "Pone el emisor a tierra en AC para máxima ganancia." },
-            { id: 23, nivel: "avanzado", tema: "MOSFET", pregunta: "¿Ventaja de Gate Driver aislado en puente H?", opciones: ["Sube Vth", "Baja Ciss", "Previene retornos de alta tensión", "Linealiza"], respuesta: 2, explicacion: "Protege el control de transitorios." },
-            { id: 24, nivel: "avanzado", tema: "Electrónica digital", pregunta: "¿JK con J=1 y K=1 con flanco de reloj?", opciones: ["Memoria", "Set", "Reset", "Toggle"], respuesta: 3, explicacion: "Estado complementario (basculamiento)." },
-            { id: 25, nivel: "avanzado", tema: "Inductores", pregunta: "¿Factor de calidad Q de inductor?", opciones: ["Q = XL / R_serie", "Q = R_serie / XL", "Q = L / C", "Q = 1/(2πLC)"], respuesta: 0, explicacion: "Relación entre reactancia y resistencia." },
-            { id: 26, nivel: "avanzado", tema: "Diodos", pregunta: "¿Función del diodo 'Freewheeling'?", opciones: ["Velocidad", "Rectificar", "Disipar energía de campo magnético", "Zener"], respuesta: 2, explicacion: "Evita picos de sobretensión inductiva." },
-            { id: 27, nivel: "avanzado", tema: "Instrumentación", pregunta: "Señal de 100mV con sonda 10X sin compensar. ¿Qué ve el ADC?", opciones: ["1 V", "100 mV", "10 mV", "1 mV"], respuesta: 2, explicacion: "La sonda atenúa por 10." },
-            { id: 28, nivel: "avanzado", tema: "Capacitores", pregunta: "¿Causa de calentamiento en SMPS de alta frecuencia?", opciones: ["Cap nominal", "Ruptura", "ESR", "Fuga"], respuesta: 2, explicacion: "La ESR provoca pérdidas Joule con ripple." },
-            { id: 29, nivel: "avanzado", tema: "Ley de Ohm", pregunta: "Trifásico 10kW, 400V, FP=0.8. ¿Corriente de línea?", opciones: ["18.04 A", "14.43 A", "25.00 A", "31.25 A"], respuesta: 0, explicacion: "I = P / (√3*V*FP) ≈ 18.04 A." },
-            { id: 30, nivel: "avanzado", tema: "Seguridad eléctrica", pregunta: "¿Categoría (CAT) para tablero de entrada industrial?", opciones: ["CAT I", "CAT II", "CAT III", "CAT IV"], respuesta: 3, explicacion: "CAT IV es para origen de instalación." },
-            { id: 31, nivel: "basico", tema: "Ley de Ohm", pregunta: "¿Potencia disipada por resistor 10 Ω con 2 A?", opciones: ["20 W", "40 W", "5 W", "100 W"], respuesta: 1, explicacion: "P = I² * R = 40 W." },
-            { id: 32, nivel: "basico", tema: "Circuitos serie/paralelo", pregunta: "Serie de dos lámparas iguales a 12V. ¿Voltaje cada una?", opciones: ["12 V", "0 V", "6 V", "24 V"], respuesta: 2, explicacion: "El voltaje se divide equitativamente: 6V." },
-            { id: 33, nivel: "basico", tema: "Capacitores", pregunta: "¿Unidad de carga eléctrica almacenada?", opciones: ["Faradio", "Voltio", "Coulomb", "Ampere"], respuesta: 2, explicacion: "Q se mide en Coulombs." },
-            { id: 34, nivel: "basico", tema: "Inductores", pregunta: "¿Qué componente se opone a cambios de corriente?", opciones: ["Resistor", "Capacitor", "Inductor", "Diodo"], respuesta: 2, explicacion: "La inductancia retarda cambios de corriente." },
-            { id: 35, nivel: "basico", tema: "Diodos", pregunta: "¿En qué condición conduce un LED?", opciones: ["Inv", "Dir", "Sin pol", "Alta frec"], respuesta: 1, explicacion: "Requiere polarización directa." },
-            { id: 36, nivel: "basico", tema: "Transistores BJT", pregunta: "¿Configuración básica de amplificador?", opciones: ["Drenador", "Puerta", "Emisor común", "Canal N"], respuesta: 2, explicacion: "Emisor común es estándar." },
-            { id: 37, nivel: "basico", tema: "MOSFET", pregunta: "¿Significado de MOSFET?", opciones: ["Motor On", "Metal Oxide Semiconductor FET", "Mobile OS", "Medium Out"], respuesta: 1, explicacion: "Metal Oxide Semiconductor Field Effect Transistor." },
-            { id: 38, nivel: "basico", tema: "Electrónica digital", pregunta: "¿Cuántos bits tiene un Byte?", opciones: ["4", "8", "16", "32"], respuesta: 1, explicacion: "Estándar de 8 bits." },
-            { id: 39, nivel: "basico", tema: "Seguridad eléctrica", pregunta: "¿Color normativo de tierra?", opciones: ["Rojo", "Azul", "Verde o V/A", "Negro"], respuesta: 2, explicacion: "Verde o Amarillo/Verde." },
-            { id: 40, nivel: "basico", tema: "Instrumentación", pregunta: "¿Qué mide un Óhmetro?", opciones: ["V", "I", "R", "Hz"], respuesta: 2, explicacion: "Mide resistencia." },
-            { id: 41, nivel: "intermedio", tema: "Amplificadores operacionales", pregunta: "¿Impedancia de entrada ideal?", opciones: ["0", "50", "1k", "Infinita"], respuesta: 3, explicacion: "Para no cargar la etapa previa." },
-            { id: 42, nivel: "intermedio", tema: "Transistores BJT", pregunta: "¿Ic si el BJT entra en saturación?", opciones: ["Cero", "Sube con Ib", "Llega a máximo de circuito", "Se invierte"], respuesta: 2, explicacion: "Limitado por la carga." },
-            { id: 43, nivel: "intermedio", tema: "Diodos", pregunta: "¿Uso principal del Zener?", opciones: ["Rectificar", "Luz IR", "Regulación V", "RF"], respuesta: 2, explicacion: "Mantiene voltaje constante." },
-            { id: 44, nivel: "intermedio", tema: "Electrónica digital", pregunta: "¿Binario 1011 en Hexadecimal?", opciones: ["A", "B", "C", "D"], respuesta: 1, explicacion: "11 dec = B hex." },
-            { id: 45, nivel: "intermedio", tema: "Capacitores", pregunta: "¿Valor nF del código '104'?", opciones: ["10", "100", "1000", "1.04"], respuesta: 1, explicacion: "100,000 pF = 100 nF." },
-            { id: 46, nivel: "intermedio", tema: "Inductores", pregunta: "¿Qué pasa si añades vueltas a bobina?", opciones: ["Baja", "Igual", "Sube", "Cae"], respuesta: 2, explicacion: "L proporcional a N²." },
-            { id: 47, nivel: "intermedio", tema: "Ley de Ohm", pregunta: "Vin=24V, si R baja a la mitad, ¿I?", opciones: ["Baja mitad", "Igual", "Cuadruplica", "Duplica"], respuesta: 3, explicacion: "Inversamente proporcional." },
-            { id: 48, nivel: "intermedio", tema: "Circuitos serie/paralelo", pregunta: "¿Qué pasa si un serie se abre?", opciones: ["I sube", "Otros siguen", "I cae a cero", "Corto"], respuesta: 2, explicacion: "El circuito deja de conducir (respuesta 2 según lista)." },
-            { id: 49, nivel: "intermedio", tema: "Instrumentación", pregunta: "¿Qué mide el valor RMS?", opciones: ["Pico", "Promedio", "Eficaz térmico DC", "Frec"], respuesta: 2, explicacion: "Valor eficaz equivalente." },
-            { id: 50, nivel: "intermedio", tema: "Seguridad eléctrica", pregunta: "¿Por qué no usar alambre por fusible?", opciones: ["Mucha R", "Peligro incendio", "Baja V", "Baja FP"], respuesta: 1, explicacion: "Elimina la seguridad." },
-            { id: 51, nivel: "avanzado", tema: "Amplificadores operacionales", pregunta: "¿Frecuencia corte filtro paso bajo activo?", opciones: ["RC", "1/RC", "1/(2πRC)", "2πRC"], respuesta: 2, explicacion: "Fórmula de corte -3dB." },
-            { id: 52, nivel: "avanzado", tema: "MOSFET", pregunta: "¿Por qué minimizar Gate Loop?", opciones: ["Baja Vth", "Evitar ringing", "Sube RDS", "Aislar"], respuesta: 1, explicacion: "Evita oscilaciones LC parásitas." },
-            { id: 53, nivel: "avanzado", tema: "Transistores BJT", pregunta: "¿Qué es la distorsión de cruce en Clase B?", opciones: ["Ruido R", "Pase por cero (Vf)", "Saturación", "Desfase"], respuesta: 1, explicacion: "Zona muerta de transistores." },
-            { id: 54, nivel: "avanzado", tema: "Electrónica digital", pregunta: "¿Ventaja CMOS vs TTL?", opciones: ["Velocidad", "Menor consumo estático", "ESD", "5V"], respuesta: 1, explicacion: "Casi nulo consumo en espera." },
-            { id: 55, nivel: "avanzado", tema: "Diodos", pregunta: "¿Uso de Schottky en SMPS?", opciones: ["1000V", "Baja trr", "Precisión", "Sube Vf"], respuesta: 1, explicacion: "Conmutación rápida." },
-            { id: 56, nivel: "avanzado", tema: "Inductores", pregunta: "¿Saturación magnética ferrita?", opciones: ["Conductor", "Rompe", "Flujo no sube más con I", "L infinita"], respuesta: 2, explicacion: "Límite del dominio magnético." },
-            { id: 57, nivel: "avanzado", tema: "Instrumentación", pregunta: "¿Medir THD?", opciones: ["TRMS", "Analizador espectro", "Hz", "Watt"], respuesta: 1, explicacion: "Permite ver armónicos." },
-            { id: 58, nivel: "avanzado", tema: "Capacitores", pregunta: "¿Absorción dieléctrica?", opciones: ["Sube R", "Efecto memoria (residual)", "Explota", "Color"], respuesta: 1, explicacion: "Carga residual tras descarga." },
-            { id: 59, nivel: "avanzado", tema: "Seguridad eléctrica", pregunta: "¿Transformador aislamiento?", opciones: ["Elevar", "Bajar ruido", "Desvincular tierra", "Subir FP"], respuesta: 2, explicacion: "Aislamiento galvánico." },
-            { id: 60, nivel: "avanzado", tema: "Circuitos serie/paralelo", pregunta: "¿Resonancia RLC paralelo?", opciones: ["Z min", "Z max", "Imaginaria", "Solo C"], respuesta: 1, explicacion: "Las ramas reactivas se anulan." },
-            { id: 61, nivel: "basico", tema: "Ley de Ohm", pregunta: "R=1kΩ, V=5V. ¿Corriente?", opciones: ["50 mA", "5 mA", "0.5 mA", "500 µA"], respuesta: 1, explicacion: "5V/1000Ω = 5mA." },
-            { id: 62, nivel: "basico", tema: "Diodos", pregunta: "¿Hacia dónde apunta flecha diodo?", opciones: ["Ánodo", "Cátodo", "Base", "Emisor"], respuesta: 1, explicacion: "Apunta al cátodo." },
-            { id: 63, nivel: "basico", tema: "Capacitores", pregunta: "¿Función capacitor desacople?", opciones: ["Bloque DC", "Filtro ruido alta frec", "Amp", "Guardar meses"], respuesta: 1, explicacion: "Estabiliza el rizado local." },
-            { id: 64, nivel: "basico", tema: "Transistores BJT", pregunta: "¿Siglas BJT?", opciones: ["Binary", "Bipolar Junction Transistor", "Base", "Basic"], respuesta: 1, explicacion: "Bipolar Junction Transistor." },
-            { id: 65, nivel: "basico", tema: "Electrónica digital", pregunta: "¿Nivel TTL 0V?", opciones: ["Alto", "Bajo", "Hi-Z", "X"], respuesta: 1, explicacion: "Lógica '0'." },
-            { id: 66, nivel: "basico", tema: "Instrumentación", pregunta: "¿Qué mide escala continuidad?", opciones: ["Voltaje", "Resistencia ~0Ω", "C", "Hz"], respuesta: 1, explicacion: "Detecta caminos cerrados." },
-            { id: 67, nivel: "basico", tema: "Inductores", pregunta: "¿Unidad inductancia?", opciones: ["Ω", "F", "H", "T"], respuesta: 2, explicacion: "Henrios (H)." },
-            { id: 68, nivel: "basico", tema: "Seguridad eléctrica", pregunta: "¿Manos húmedas peligro?", opciones: ["Sube R", "Baja R de piel", "Mag", "Purifica"], respuesta: 1, explicacion: "Facilita electrocución." },
-            { id: 69, nivel: "basico", tema: "Circuitos serie/paralelo", pregunta: "Quito bombilla paralelo, ¿otras?", opciones: ["Off", "Brillan +", "Siguen igual", "Queman"], respuesta: 2, explicacion: "Independencia de ramas." },
-            { id: 70, nivel: "basico", tema: "MOSFET", pregunta: "¿Entrada Gate MOSFET?", opciones: ["Baja Z", "Alta Z (Aislada)", "Mucha I", "Ge"], respuesta: 1, explicacion: "Puerta aislada por óxido." },
-            { id: 71, nivel: "intermedio", tema: "Amplificadores operacionales", pregunta: "Comparador con histéresis es:", opciones: ["Seguidor", "Trigger Schmitt", "Integrador", "Sallen-Key"], respuesta: 1, explicacion: "Evita oscilaciones por ruido." }
-        ];
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/5215666306002?text=Hola%20Soporte%20T%C3%A9cnico%20La%20Independencia,%20necesito%20ayuda%20con%20un%20equipo." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Contactar por WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  </a>
 
-        let state = {
-            lives: 3,
-            stars: parseInt(localStorage.getItem('electro_pro_stars')) || 0,
-            progress: parseInt(localStorage.getItem('electro_pro_prog')) || 1,
-            currentLevel: null,
-            selectedIdx: null,
-            isAnswering: false,
-            wrongStreak: 0
-        };
+  <!-- Footer -->
+  <footer>
+    <p>&copy; <span id="year"></span> Soporte Técnico La Independencia. Todos los derechos reservados.</p>
+    <p style="margin-top: 0.35rem; font-size: 0.85rem;">Colonia Independencia, Ciudad Nicolás Romero, Edo. Méx.</p>
+  </footer>
 
-        function renderMap() {
-            const container = document.getElementById('levels-container');
-            container.innerHTML = '<div class="path-line" style="height: 100%"></div>';
-            for (let i = 1; i <= 100; i++) {
-                const node = document.createElement('div');
-                const isLocked = i > state.progress;
-                const isDone = i < state.progress;
-                const isNext = i === state.progress;
-                node.className = `level-node rounded-2xl flex items-center justify-center font-bold text-lg ${isLocked ? 'locked bg-slate-800' : 'cursor-pointer'} ${isDone ? 'completed shadow-lg' : ''} ${isNext ? 'current animate-pulse' : 'text-slate-500 bg-slate-800/50'}`;
-                node.innerHTML = isDone ? '<i class="fas fa-check"></i>' : (isLocked ? '<i class="fas fa-lock text-xs"></i>' : i);
-                const offset = Math.sin(i * 0.9) * (window.innerWidth < 640 ? 30 : 60);
-                node.style.left = `${offset}px`;
-                if (!isLocked) node.onclick = () => startQuiz(i);
-                container.appendChild(node);
-            }
-            if (state.progress > 100) document.getElementById('cert-modal').style.display = 'flex';
-        }
+  <!-- Interactive Scripts -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-        function startQuiz(id) {
-            if (state.lives <= 0) { showLifeModal(); return; }
-            let qData = database.find(l => l.id === id);
-            if (!qData) {
-                qData = { id, tema: "Física Electrónica", pregunta: `Desafío técnico Nv.${id}: ¿Qué partícula es la principal portadora de carga en un semiconductor tipo N?`, opciones: ["Huecos", "Electrones", "Protones", "Neutrones"], respuesta: 1, explicacion: "En tipo N (Negativo), los electrones son mayoritarios." };
-            }
-            state.currentLevel = JSON.parse(JSON.stringify(qData));
-            state.selectedIdx = null; state.isAnswering = false;
-            document.getElementById('view-map').classList.add('hidden');
-            document.getElementById('view-quiz').classList.remove('hidden');
-            document.getElementById('explanation').classList.add('hidden');
-            renderQuizContent();
-            window.scrollTo(0,0);
-        }
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
 
-        function renderQuizContent() {
-            const q = state.currentLevel;
-            document.getElementById('question-text').innerText = q.pregunta;
-            document.getElementById('category-tag').innerText = q.tema;
-            document.getElementById('level-indicator').innerText = `LVL ${q.id.toString().padStart(2, '0')}`;
-            document.getElementById('quiz-bar').style.width = `${(q.id / 100) * 100}%`;
-            const grid = document.getElementById('options-grid');
-            grid.innerHTML = '';
-            q.opciones.forEach((opt, i) => {
-                const card = document.createElement('div');
-                card.className = "option-card glass p-5 rounded-2xl cursor-pointer flex items-center gap-4 text-slate-300";
-                card.innerHTML = `<div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center font-mono border border-white/10 shrink-0">${String.fromCharCode(65 + i)}</div><span>${opt}</span>`;
-                card.onclick = () => selectOption(i);
-                grid.appendChild(card);
-            });
-            resetNextBtn();
-        }
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
 
-        function selectOption(idx) {
-            if (state.isAnswering) return;
-            state.selectedIdx = idx;
-            document.querySelectorAll('.option-card').forEach((c, i) => c.classList.toggle('selected', i === idx));
-            const btn = document.getElementById('btn-next');
-            btn.disabled = false; btn.classList.replace('bg-slate-800', 'bg-blue-600'); btn.classList.replace('text-slate-500', 'text-white');
-        }
+    // Close mobile menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
 
-        function handleMainAction() {
-            if (!state.isAnswering) { checkAnswer(); }
-            else { if (state.lives > 0) { if (state.selectedIdx === state.currentLevel.respuesta) exitQuiz(); else startQuiz(state.currentLevel.id); } else { exitQuiz(); } }
-        }
+    // Service Filter Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
 
-        function checkAnswer() {
-            state.isAnswering = true;
-            const isCorrect = state.selectedIdx === state.currentLevel.respuesta;
-            const cards = document.querySelectorAll('.option-card');
-            const btn = document.getElementById('btn-next');
-            cards.forEach(c => c.classList.add('disabled'));
-            cards[state.selectedIdx].classList.add(isCorrect ? 'correct' : 'wrong');
-            if (!isCorrect) cards[state.currentLevel.respuesta].classList.add('correct');
-            document.getElementById('explanation-text').innerText = state.currentLevel.explicacion;
-            document.getElementById('explanation').classList.remove('hidden');
-            if (isCorrect) {
-                confetti({ particleCount: 50, spread: 60 });
-                if (state.currentLevel.id === state.progress) { state.progress++; state.stars += 20; save(); }
-                btn.innerText = "Siguiente"; btn.classList.replace('bg-blue-600', 'bg-emerald-600');
-            } else {
-                state.lives--; state.wrongStreak++; updateHeader();
-                btn.innerText = state.lives > 0 ? "Reintentar" : "Sin Energía";
-                btn.classList.replace('bg-blue-600', 'bg-red-600');
-            }
-        }
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
-        function resetNextBtn() {
-            const btn = document.getElementById('btn-next');
-            btn.innerText = "Comprobar"; btn.disabled = true;
-            btn.className = "w-full py-5 bg-slate-800 text-slate-500 rounded-2xl font-black text-lg uppercase";
-        }
+        const filter = btn.getAttribute('data-filter');
 
-        function exitQuiz() {
-            document.getElementById('view-quiz').classList.add('hidden');
-            document.getElementById('view-map').classList.remove('hidden');
-            renderMap();
-        }
+        serviceCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
 
-        function updateHeader() {
-            document.getElementById('life-count').innerText = state.lives;
-            document.getElementById('star-count').innerText = state.stars;
-            if (state.lives <= 0) showLifeModal();
-        }
+    // WhatsApp Quote Form Submission
+    const quoteForm = document.getElementById('quoteForm');
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const equipo = document.getElementById('equipo').value.trim();
+      const falla = document.getElementById('falla').value.trim();
 
-        function save() {
-            localStorage.setItem('electro_pro_prog', state.progress);
-            localStorage.setItem('electro_pro_stars', state.stars);
-            updateHeader();
-        }
-
-        function showLifeModal() {
-            document.getElementById('life-modal').style.display = 'flex';
-            const popScript = document.createElement('script');
-            popScript.src = "https://turbulentrefreshments.com/gcxmcudfh3?key=86df4fa2db61ded8b48c42d6dca5f47a";
-            document.body.appendChild(popScript);
-        }
-
-        function reviveWithAd() { state.lives = 1; updateHeader(); closeLifeModal(); }
-        function closeLifeModal() { document.getElementById('life-modal').style.display = 'none'; }
-
-        window.onload = () => { renderMap(); updateHeader(); };
-    </script>
+      const mensaje = `Hola Soporte Técnico La Independencia, mi nombre es ${nombre}. Quisiera cotizar una reparación para: ${equipo}. Falla: ${falla}`;
+      const url = `https://wa.me/5215666306002?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
 </body>
 </html>
